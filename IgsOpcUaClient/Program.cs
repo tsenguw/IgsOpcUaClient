@@ -10,7 +10,7 @@ namespace IgsOpcUaClient;
 
 public sealed class Settings
 {
-    public string EndpointUrl { get; set; } = "opc.tcp://localhost:49320";
+    public string EndpointUrl { get; set; } = "opc.tcp://localhost:49310";
     public string SecurityPolicy { get; set; } = "Basic256Sha256";
     public string SecurityMode { get; set; } = "SignAndEncrypt";
     public string? Username { get; set; } = "Administrator";
@@ -37,7 +37,7 @@ public static class Program
         settings.PkiRoot = Environment.GetEnvironmentVariable("IGS_PKI_ROOT") ?? settings.PkiRoot;
         settings.Username = Environment.GetEnvironmentVariable("IGS_USERNAME") ?? settings.Username;
         settings.Password = Environment.GetEnvironmentVariable("IGS_PASSWORD") ?? settings.Password;
-        // 命令列可覆寫端點：--url opc.tcp://host:49320
+        // 命令列可覆寫端點：--url opc.tcp://host:49310
         var argList = args.ToList();
         var urlIdx = argList.IndexOf("--url");
         if (urlIdx >= 0 && urlIdx + 1 < argList.Count)
@@ -109,7 +109,7 @@ public static class Program
     private static void PrintUsage()
     {
         Console.WriteLine("""
-            用法: IgsOpcUaClient <command> [args] [--url opc.tcp://host:49320] [--trust-server]
+            用法: IgsOpcUaClient <command> [args] [--url opc.tcp://host:49310] [--trust-server]
 
               endpoints                       列出伺服器提供的端點與安全策略（不需登入）
               browse [NodeId] [depth]         瀏覽節點，預設從 Objects 往下 1 層

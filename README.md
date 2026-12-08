@@ -70,7 +70,7 @@ IGS = Velotic（原 GE Vernova）Proficy **Industrial Gateway Server**，是 iFI
 
 1. 選取現有端點按 **Edit...**（或 **Add...** 新增）。
 2. **Network Adapter**：只在本機測試可選 Localhost only 或 Default；要給別台電腦連選 Default 或指定網卡。
-3. **Port Number**：Kepware 引擎預設為 **49320**，但 IGS 的各服務埠與 Kepware 不同，請以畫面上顯示的為準（端點格式 `opc.tcp://<電腦名稱>:<port>`）。
+3. **Port Number**：IGS 7.71 實測預設為 **49310**（Kepware 為 49320），請以畫面上顯示的為準（端點格式 `opc.tcp://<電腦名稱>:<port>`）。
 4. **Security Policies**：勾選 **Basic256Sha256**，Message Mode 選 **Sign and Encrypt**。建議不要勾選 **None**。
 5. 按 OK，確認端點已勾選 **Enable**。
 6. 系統匣 IGS 圖示按右鍵 → **Reinitialize**，讓設定生效。
@@ -108,7 +108,7 @@ IGS = Velotic（原 GE Vernova）Proficy **Industrial Gateway Server**，是 iFI
 
 ```json
 {
-  "EndpointUrl": "opc.tcp://localhost:49320",
+  "EndpointUrl": "opc.tcp://localhost:49310",
   "SecurityPolicy": "Basic256Sha256",
   "SecurityMode": "SignAndEncrypt",
   "Username": "Administrator",
