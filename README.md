@@ -172,6 +172,8 @@ cd D:\deploy\IGS_OPCUA\IgsOpcUaClient\bin\Debug\net8.0
 .\IgsOpcUaClient.exe write "ns=2;s=Channel1.Device1.Counter" 123
 ```
 
+> 實測（IGS 7.71.271，2026-12-08）：Simulator 驅動的 `R` 位址（如 R0001）會自動遞增，寫入 123 後回讀可能已變成 124；`K` 位址（如 K0001）是固定值，寫入後回讀相同。
+
 ### 程式重點
 
 - 以 `ApplicationInstance.CheckApplicationInstanceCertificatesAsync` 建立 / 載入用戶端自簽憑證（`pki/own`）。
