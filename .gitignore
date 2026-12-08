@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+
+# OPC UA certificate stores (contain private keys)
+pki/
+*.pfx
+*.pem
+*.der
+
+# Local overrides that may contain passwords
+appsettings.Local.json
