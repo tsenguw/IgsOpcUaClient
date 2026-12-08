@@ -22,16 +22,30 @@ IGS = Velotic（原 GE Vernova）Proficy **Industrial Gateway Server**，是 iFI
 
 ### 2. 安裝
 
-1. 以系統管理員身分執行安裝程式。
-2. 選擇要安裝的產品時，勾選 **iFIX** 與 **Industrial Gateway Server**（其他可不選）。
-3. 依精靈完成安裝，期間若要求設定 IGS（Kepware 引擎）的 **Administrator 密碼**，請記下來，之後 OPC UA 登入會用到。
-4. 安裝完成後重新開機。工作列右下角系統匣會出現 **IGS Administration** 圖示（綠色方塊）。
+下載的 `iFIX.iso` 在檔案總管按右鍵 → **掛接**（例如掛成 `E:\`）。光碟內容：
+
+| 路徑 | 用途 |
+|---|---|
+| `E:\launcher.exe` | 整合安裝程式（iFIX、IGS、Historian…一起裝） |
+| `E:\IGS\IGSsetup-7.71.271.0-Release.exe` | **只裝 IGS**（本教學只需要這個） |
+| `E:\iFIX\Setup\setup.exe` | 只裝 iFIX |
+
+**方式 A：只裝 IGS（建議，最快）**
+1. 對 `E:\IGS\IGSsetup-7.71.271.0-Release.exe` 按右鍵 → **以系統管理員身分執行**。
+2. 依精靈：接受授權 → 安裝路徑保持預設 `C:\Program Files (x86)\Proficy\Industrial Gateway Server` → 安裝類型選 Typical（預設已含 OPC UA、OPC Quick Client 與常用驅動）。
+3. 若要求設定 **Administrator 密碼**，請記下來（OPC UA 帳密登入會用到）。
+4. 完成後右下角系統匣會出現 IGS Administration 圖示，桌面也會有 IGS Configuration 捷徑。
+
+**方式 B：整合安裝（要用 iFIX 畫面時）**
+1. 以系統管理員執行 `E:\launcher.exe`。
+2. 套件選 **SCADA Stand-Alone Server**，產品清單中保留 **SCADA (iFIX)** 與 **Industrial Gateway Server [IGS]**；Historian 不需要可取消。
+3. 依畫面完成安裝並重新開機。
 
 ### 3. 建立模擬 tag（不需真實 PLC）
 
 1. 在系統匣 IGS 圖示按右鍵 → **Configuration**，開啟 IGS 組態程式。
 2. 若預設專案已有 **Simulation Examples** 之類的範例 Channel，可直接使用。否則自己建立：
-   - 按 **Click to add a channel**，Driver 選 **Simulator**，名稱 `Channel1`。
+   - 按 **Click to add a channel**，Driver 選 **Simulator**（若清單沒有，改選 **Memory Based** 或 **Advanced Simulator**，tag 位址請用新增 tag 視窗的位址提示按鈕查詢格式），名稱 `Channel1`。
    - 在 Channel1 下按 **Click to add a device**，名稱 `Device1`。
    - 在 Device1 下新增 tag：
      - `Counter`：Address `R0001`，Data Type `Word`（或 Short），Client Access `Read/Write`
@@ -56,7 +70,7 @@ IGS = Velotic（原 GE Vernova）Proficy **Industrial Gateway Server**，是 iFI
 
 1. 選取現有端點按 **Edit...**（或 **Add...** 新增）。
 2. **Network Adapter**：只在本機測試可選 Localhost only 或 Default；要給別台電腦連選 Default 或指定網卡。
-3. **Port Number**：Kepware 引擎預設為 **49320**，請以畫面上顯示的為準（端點格式 `opc.tcp://<電腦名稱>:<port>`）。
+3. **Port Number**：Kepware 引擎預設為 **49320**，但 IGS 的各服務埠與 Kepware 不同，請以畫面上顯示的為準（端點格式 `opc.tcp://<電腦名稱>:<port>`）。
 4. **Security Policies**：勾選 **Basic256Sha256**，Message Mode 選 **Sign and Encrypt**。建議不要勾選 **None**。
 5. 按 OK，確認端點已勾選 **Enable**。
 6. 系統匣 IGS 圖示按右鍵 → **Reinitialize**，讓設定生效。
