@@ -104,6 +104,20 @@ IGS = Velotic（原 GE Vernova）Proficy **Industrial Gateway Server**，是 iFI
 - .NET 8 SDK
 - NuGet 套件 `OPCFoundation.NetStandard.Opc.Ua.Client` **1.5.378.196**。最新的 2.0.x 只支援 .NET 10/11 與 .NET Framework 4.8，所以 .NET 8 使用 1.5.378 版本線。
 
+### 版本資訊
+
+| 項目 | 版本 / 設定 |
+|---|---|
+| 用戶端 SDK | OPC Foundation UA .NET Standard（`OPCFoundation.NetStandard.Opc.Ua.Client` 1.5.378.196） |
+| OPC UA 規格 | 1.05（SDK 對應版本） |
+| 執行環境 | .NET 8（`net8.0`），SDK 8.0.428 |
+| 傳輸協定 | `opc.tcp`（UA TCP 二進位） |
+| 安全原則 | Basic256Sha256 + SignAndEncrypt，帳密登入（UserName token） |
+| 測試伺服器 | Proficy Industrial Gateway Server (IGS) 7.71.271.0，端點 `opc.tcp://localhost:49310` |
+| 測試結果 | 2026-12-08 瀏覽、讀取、寫入皆成功 |
+
+> IGS 7.71 端實作的 OPC UA 規格版本未在官方資料中確認；1.05 用戶端可向下相容較舊版本的伺服器，實測連線與讀寫正常。
+
 ### 設定 `IgsOpcUaClient/appsettings.json`
 
 ```json
